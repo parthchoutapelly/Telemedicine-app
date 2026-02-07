@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nabha Rural Telemedicine - Wireframes</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #0A5F38;
+      --primary-light: #0D7A48;
+      --accent: #F2994A;
+      --bg: #FAFAF9;
+      --surface: #FFFFFF;
+      --text: #1A1A1A;
+      --text-light: #6B7280;
+      --border: #E5E7EB;
+      --success: #10B981;
+      --error: #EF4444;
+    }
+    
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      padding: 3rem 2rem;
+      margin: -2rem -2rem 3rem -2rem;
+      border-radius: 0 0 24px 24px;
+    }
+    
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    
+    .header p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+    
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0;
+    }
+    
+    .tab {
+      padding: 1rem 2rem;
+      background: none;
+      border: none;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    
+    .wireframe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .wireframe {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .wireframe:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+    
+    .screen-title {
+      background: var(--primary);
+      color: white;
+      padding: 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .screen-content {
+      padding: 1.5rem;
+      min-height: 500px;
+      background: white;
+    }
+    
+    /* Mobile Frame */
+    .mobile-frame {
+      background: #F8F9FA;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    
+    .nav-bar {
+      display: flex;
+      justify-content: space-around;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.7rem;
+      color: var(--text-light);
+    }
+    
+    .nav-item.active {
+      color: var(--primary);
+    }
+    
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--border);
+      border-radius: 4px;
+    }
+    
+    .nav-item.active .nav-icon {
+      background: var(--primary);
+    }
+    
+    /* Components */
+    .search-box {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg);
+    }
+    
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      transition: all 0.2s;
+    }
+    
+    .card:hover {
+      border-color: var(--primary);
+    }
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    
+    .card-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      width: 100%;
+      margin-top: 1rem;
+    }
+    
+    .btn-primary:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+    
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--text);
+    }
+    
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      margin: 1.5rem 0 1rem 0;
+    }
+    
+    .tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: var(--bg);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    
+    .tag.online {
+      background: #D1FAE5;
+      color: var(--success);
+      border-color: var(--success);
+    }
+    
+    .tag.offline {
+      background: #FEE2E2;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    
+    .stat-box {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    
+    .stat-label {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    
+    .video-frame {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #1F2937 0%, #374151 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    
+    .video-controls {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .control-btn {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 50%;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+    
+    .control-btn.danger {
+      background: var(--error);
+    }
+    
+    .health-record {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .record-date {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-bottom: 0.25rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    
+    .record-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .symptom-chip {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      margin: 0.25rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .symptom-chip:hover, .symptom-chip.selected {
+      border-color: var(--primary);
+      background: rgba(10, 95, 56, 0.1);
+    }
+    
+    .insight-box {
+      background: #FEF3C7;
+      border-left: 4px solid var(--accent);
+      padding: 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+    
+    .insight-title {
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      color: #92400E;
+    }
+    
+    .insight-text {
+      font-size: 0.85rem;
+      color: #78350F;
+    }
+    
+    .doctor-card {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .doctor-card:hover {
+      border-color: var(--primary);
+      transform: translateX(4px);
+    }
+    
+    .doctor-avatar {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    
+    .doctor-info h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    
+    .doctor-specialty {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+    
+    .doctor-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+    
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .dashboard-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    
+    .dashboard-number {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+    
+    .dashboard-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+    
+    .appointment-list {
+      margin-top: 1rem;
+    }
+    
+    .appointment-item {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .appointment-item:hover {
+      border-color: var(--primary);
+    }
+    
+    .appointment-time {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.5rem;
+    }
+    
+    .appointment-patient {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .appointment-reason {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+    
+    @media (max-width: 768px) {
+      .wireframe-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .header h1 {
+        font-size: 1.75rem;
+      }
+      
+      .tabs {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🏥 Nabha Rural Telemedicine</h1>
+      <p>UI/UX Wireframes - Aarohan Hackathon 2024</p>
+      <div class="badge">Healthcare • Accessibility • AI-Powered</div>
+    </div>
+    
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('patient')">Patient App</button>
+      <button class="tab" onclick="showTab('doctor')">Doctor Dashboard</button>
+    </div>
+    
+    <div id="patient-tab" class="tab-content">
+      <div class="wireframe-grid">
+        <!-- Screen 1: Home Dashboard -->
+        <div class="wireframe">
+          <div class="screen-title">📱 Home Dashboard</div>
+          <div class="screen-content">
+            <div class="mobile-frame">
+              <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+              </div>
+              
+              <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Namaste, Rajesh 👋</h2>
+              <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.5rem;">How are you feeling today?</p>
+              
+              <div class="stat-box">
+                <div class="stat-number">Dr. Kaur</div>
+                <div class="stat-label">Your Primary Doctor</div>
+                <div style="margin-top: 1rem; display: flex; gap: 0.5rem; align-items: center;">
+                  <span class="tag online">● ONLINE</span>
+                  <span style="font-size: 0.8rem;">Available Now</span>
+                </div>
+              </div>
+              
+              <div class="section-title">Quick Actions</div>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <button class="btn btn-outline">🩺 Book Visit</button>
+                <button class="btn btn-outline">🤖 AI Check</button>
+                <button class="btn btn-outline">📋 Records</button>
+                <button class="btn btn-outline">💊 Medicines</button>
+              </div>
+              
+              <div class="nav-bar">
+                <div class="nav-item active">
+                  <div class="nav-icon"></div>
+                  <span>Home</span>
+                </div>
+                <div class="nav-item">
+                  <div class="nav-icon"></div>
+                  <span>Doctors</span>
+                </div>
+                <div class="nav-item">
+                  <div class="nav-icon"></div>
+                  <span>Records</span>
+                </div>
+                <div class="nav-item">
+                  <div class="nav-icon"></div>
+                  <span>Profile</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Screen 2: AI Symptom Checker -->
+        <div class="wireframe">
+          <div class="screen-title">🤖 AI Symptom Checker</div>
+          <div class="screen-content">
+            <div class="mobile-frame">
+              <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+              </div>
+              
+              <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Tell me your symptoms</h2>
+              <p style="color: var(--text-light); font-size: 0.85rem; margin-bottom: 1.5rem;">Select all that apply. Works offline!</p>
+              
+              <div style="margin-bottom: 1.5rem;">
+                <div class="symptom-chip selected">🤒 Fever</div>
+                <div class="symptom-chip selected">😫 Headache</div>
+                <div class="symptom-chip">🤧 Cough</div>
+                <div class="symptom-chip">🤢 Nausea</div>
+                <div class="symptom-chip">😰 Body Pain</div>
+                <div class="symptom-chip">🥶 Chills</div>
+                <div class="symptom-chip">😵 Dizziness</div>
+                <div class="symptom-chip">😴 Fatigue</div>
+              </div>
+              
+              <div class="insight-box">
+                <div class="insight-title">💡 AI Preliminary Assessment</div>
+                <div class="insight-text">Based on your symptoms (fever + headache), this could be viral fever or flu. Recommended to consult a doctor for proper diagnosis.</div>
+              </div>
+              
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Self-Care Tips</div>
+                </div>
+                <ul style="font-size: 0.85rem; color: var(--text-light); padding-left: 1.25rem;">
+                  <li>Rest and stay hydrated</li>
+                  <li>Monitor temperature</li>
+                  <li>Avoid cold foods</li>
+                </ul>
+              </div>
+              
+              <button class="btn btn-primary">📞 Connect with Doctor Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Screen 3: Doctor Selection -->
+        <div class="wireframe">
+          <div class="screen-title">👨‍⚕️ Available Doctors</div>
+          <div class="screen-content">
+            <div class="mobile-frame">
+              <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+              </div>
+              
+              <input type="text" class="search-box" placeholder="Search by name or specialty..." />
+              
+              <div class="section-title">Online Now</div>
+              
+              <div class="doctor-card">
+                <div class="doctor-avatar"></div>
+                <div class="doctor-info">
+                  <h3>Dr. Priya Kaur</h3>
+                  <div class="doctor-specialty">General Physician</div>
+                  <div class="doctor-meta">
+                    <span>⭐ 4.8</span>
+                    <span>👥 250+ patients</span>
+                    <span class="tag online">● ONLINE</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="doctor-card">
+                <div class="doctor-avatar"></div>
+                <div class="doctor-info">
+                  <h3>Dr. Amit Singh</h3>
+                  <div class="doctor-specialty">Pediatrician</div>
+                  <div class="doctor-meta">
+                    <span>⭐ 4.9</span>
+                    <span>👥 180+ patients</span>
+                    <span class="tag online">● ONLINE</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="section-title">Available Tomorrow</div>
+              
+              <div class="doctor-card">
+                <div class="doctor-avatar"></div>
+                <div class="doctor-info">
+                  <h3>Dr. Neha Sharma</h3>
+                  <div class="doctor-specialty">Gynecologist</div>
+                  <div class="doctor-meta">
+                    <span>⭐ 4.7</span>
+                    <span>👥 320+ patients</span>
+                    <span class="tag offline">Offline</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Screen 4: Video Consultation -->
+        <div class="wireframe">
+          <div class="screen-title">📹 Live Consultation</div>
+          <div class="screen-content">
+            <div class="mobile-frame">
+              <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+              </div>
+              
+              <div class="video-frame">
+                <div style="text-align: center;">
+                  <div style="font-size: 3rem; margin-bottom: 0.5rem;">👨‍⚕️</div>
+                  <div>Dr. Priya Kaur</div>
+                  <div style="font-size: 0.75rem; opacity: 0.7; margin-top: 0.25rem;">08:23</div>
+                </div>
+                <div class="video-controls">
+                  <button class="control-btn">🎤</button>
+                  <button class="control-btn">📹</button>
+                  <button class="control-btn danger">📞</button>
+                </div>
+              </div>
+              
+              <div class="card">
+                <div class="card-title" style="margin-bottom: 0.75rem;">Quick Notes (Auto-saved Offline)</div>
+                <textarea style="width: 100%; min-height: 80px; padding: 0.75rem; border: 2px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.85rem;" placeholder="Doctor's notes will appear here..."></textarea>
+              </div>
+              
+              <div class="card">
+                <div class="card-title" style="margin-bottom: 0.5rem;">Connected Devices</div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <span class="tag online">🌡️ Thermometer</span>
+                  <span class="tag online">🩺 BP Monitor</span>
+                </div>
+                <div style="font-size: 0.85rem; margin-top: 0.75rem; color: var(--text-light);">
+                  Temp: 99.2°F | BP: 120/80
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Screen 5: Health Records (Offline) -->
+        <div class="wireframe">
+          <div class="screen-title">📋 Health Records</div>
+          <div class="screen-content">
+            <div class="mobile-frame">
+              <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 ✈️ Offline Mode</span>
+              </div>
+              
+              <div style="background: #DBEAFE; padding: 0.75rem; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.85rem; color: #1E40AF;">
+                ✈️ You're offline. Showing locally stored records.
+              </div>
+              
+              <input type="text" class="search-box" placeholder="Search records..." />
+              
+              <div class="health-record">
+                <div class="record-date">15 Jan 2025 • Dr. Kaur</div>
+                <div class="record-title">Viral Fever Consultation</div>
+                <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">
+                  Prescribed: Paracetamol 500mg, Rest
+                </div>
+              </div>
+              
+              <div class="health-record">
+                <div class="record-date">08 Jan 2025 • Dr. Singh</div>
+                <div class="record-title">Routine Checkup</div>
+                <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">
+                  BP: 118/78, Weight: 72kg
+                </div>
+              </div>
+              
+              <div class="health-record">
+                <div class="record-date">22 Dec 2024 • Dr. Kaur</div>
+                <div class="record-title">Stomach Infection</div>
+                <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">
+                  Lab: Blood Test, Stool Test
+                </div>
+              </div>
+              
+              <button class="btn btn-primary">📥 Download All Records (PDF)</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Screen 6: Appointment Booking -->
+        <div class="wireframe">
+          <div class="screen-title">📅 Book Appointment</div>
+          <div class="screen-content">
+            <div class="mobile-frame">
+              <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+              </div>
+              
+              <div class="card" style="background: var(--bg); border: none;">
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                  <div class="doctor-avatar" style="width: 50px; height: 50px;"></div>
+                  <div>
+                    <div style="font-weight: 600;">Dr. Priya Kaur</div>
+                    <div style="font-size: 0.8rem; color: var(--text-light);">General Physician</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="section-title">Select Date</div>
+              
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem;">
+                <div class="card" style="text-align: center; padding: 0.75rem; cursor: pointer;">
+                  <div style="font-size: 0.75rem; color: var(--text-light);">Today</div>
+                  <div style="font-weight: 600;">7 Feb</div>
+                </div>
+                <div class="card" style="text-align: center; padding: 0.75rem; cursor: pointer; border-color: var(--primary);">
+                  <div style="font-size: 0.75rem; color: var(--text-light);">Tomorrow</div>
+                  <div style="font-weight: 600;">8 Feb</div>
+                </div>
+                <div class="card" style="text-align: center; padding: 0.75rem; cursor: pointer;">
+                  <div style="font-size: 0.75rem; color: var(--text-light);">Sun</div>
+                  <div style="font-weight: 600;">9 Feb</div>
+                </div>
+              </div>
+              
+              <div class="section-title">Available Time Slots</div>
+              
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1.5rem;">
+                <button class="btn btn-outline" style="padding: 0.5rem; font-size: 0.85rem;">10:00 AM</button>
+                <button class="btn btn-outline" style="padding: 0.5rem; font-size: 0.85rem; border-color: var(--primary); color: var(--primary);">11:30 AM</button>
+                <button class="btn btn-outline" style="padding: 0.5rem; font-size: 0.85rem;">2:00 PM</button>
+                <button class="btn btn-outline" style="padding: 0.5rem; font-size: 0.85rem;">3:30 PM</button>
+                <button class="btn btn-outline" style="padding: 0.5rem; font-size: 0.85rem;">5:00 PM</button>
+              </div>
+              
+              <div class="card">
+                <div class="card-title" style="margin-bottom: 0.5rem;">Brief Description (Optional)</div>
+                <textarea style="width: 100%; height: 60px; padding: 0.5rem; border: 2px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.85rem;" placeholder="Fever, headache..."></textarea>
+              </div>
+              
+              <button class="btn btn-primary">Confirm Booking</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="doctor-tab" class="tab-content" style="display: none;">
+      <div class="wireframe-grid">
+        <!-- Doctor Screen 1: Dashboard -->
+        <div class="wireframe">
+          <div class="screen-title">🏥 Doctor Dashboard</div>
+          <div class="screen-content">
+            <div style="padding: 1rem;">
+              <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Welcome back, Dr. Kaur 👋</h2>
+              <p style="color: var(--text-light); margin-bottom: 2rem;">Friday, 7 February 2025</p>
+              
+              <div class="dashboard-stats">
+                <div class="dashboard-card">
+                  <div class="dashboard-number">12</div>
+                  <div class="dashboard-label">Patients Today</div>
+                </div>
+                <div class="dashboard-card">
+                  <div class="dashboard-number">5</div>
+                  <div class="dashboard-label">Pending</div>
+                </div>
+                <div class="dashboard-card">
+                  <div class="dashboard-number">248</div>
+                  <div class="dashboard-label">Total Patients</div>
+                </div>
+                <div class="dashboard-card">
+                  <div class="dashboard-number">4.8</div>
+                  <div class="dashboard-label">Avg Rating</div>
+                </div>
+              </div>
+              
+              <div class="section-title">Upcoming Appointments</div>
+              
+              <div class="appointment-item">
+                <div class="appointment-time">10:00 AM - 10:30 AM</div>
+                <div class="appointment-patient">Rajesh Kumar</div>
+                <div class="appointment-reason">Fever, Headache (AI Pre-assessed)</div>
+                <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem;">
+                  <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Start Video Call</button>
+                  <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View History</button>
+                </div>
+              </div>
+              
+              <div class="appointment-item">
+                <div class="appointment-time">11:30 AM - 12:00 PM</div>
+                <div class="appointment-patient">Sita Devi</div>
+                <div class="appointment-reason">Follow-up: Diabetes</div>
+                <div style="margin-top: 0.75rem;">
+                  <span class="tag">🩺 BP Monitor Connected</span>
+                  <span class="tag">🩸 Glucometer Connected</span>
+                </div>
+              </div>
+              
+              <div class="appointment-item">
+                <div class="appointment-time">2:00 PM - 2:30 PM</div>
+                <div class="appointment-patient">Amar Singh</div>
+                <div class="appointment-reason">Routine Checkup</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Doctor Screen 2: Patient Record -->
+        <div class="wireframe">
+          <div class="screen-title">📊 Patient Record</div>
+          <div class="screen-content">
+            <div style="padding: 1rem;">
+              <div class="card" style="background: var(--bg); border: none; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                  <div>
+                    <h3 style="font-size: 1.25rem; margin-bottom: 0.25rem;">Rajesh Kumar</h3>
+                    <div style="color: var(--text-light); font-size: 0.9rem;">
+                      Male • 42 years • Blood Group: B+
+                    </div>
+                    <div style="color: var(--text-light); font-size: 0.85rem; margin-top: 0.25rem;">
+                      📱 +91 98765 43210
+                    </div>
+                  </div>
+                  <span class="tag online">● ONLINE</span>
+                </div>
+              </div>
+              
+              <div class="insight-box" style="background: #DBEAFE; border-left-color: #3B82F6;">
+                <div class="insight-title" style="color: #1E40AF;">🤖 AI Pre-Assessment</div>
+                <div class="insight-text" style="color: #1E3A8A;">
+                  Symptoms: Fever (99.2°F), Headache<br>
+                  Suggested: Viral fever / Flu<br>
+                  Risk Level: Low
+                </div>
+              </div>
+              
+              <div class="section-title">Medical History</div>
+              
+              <div class="health-record">
+                <div class="record-date">15 Jan 2025 • You</div>
+                <div class="record-title">Viral Fever</div>
+                <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">
+                  Rx: Paracetamol 500mg TDS × 3 days
+                </div>
+              </div>
+              
+              <div class="health-record">
+                <div class="record-date">08 Jan 2025 • Dr. Singh</div>
+                <div class="record-title">Routine Checkup</div>
+                <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">
+                  BP: 118/78 | Weight: 72kg | All normal
+                </div>
+              </div>
+              
+              <div class="section-title">Allergies & Notes</div>
+              
+              <div class="card">
+                <div style="font-size: 0.85rem;">
+                  ⚠️ Allergic to Penicillin<br>
+                  💊 Currently: None<br>
+                  📝 Lives in rural area, limited internet
+                </div>
+              </div>
+              
+              <button class="btn btn-primary">Start Consultation</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Doctor Screen 3: Prescription Writer -->
+        <div class="wireframe">
+          <div class="screen-title">📝 Write Prescription</div>
+          <div class="screen-content">
+            <div style="padding: 1rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <div>
+                  <div style="font-weight: 600;">Rajesh Kumar</div>
+                  <div style="font-size: 0.85rem; color: var(--text-light);">7 Feb 2025 | 10:15 AM</div>
+                </div>
+                <span class="tag offline">✈️ Offline</span>
+              </div>
+              
+              <div class="card">
+                <div class="card-title" style="margin-bottom: 0.75rem;">Diagnosis</div>
+                <input type="text" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border); border-radius: 8px; font-family: inherit;" placeholder="e.g., Acute Viral Fever" value="Acute Viral Fever" />
+              </div>
+              
+              <div class="section-title">Medications</div>
+              
+              <div class="card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <div style="font-weight: 600; font-size: 0.9rem;">Paracetamol 500mg</div>
+                  <button style="background: none; border: none; color: var(--error); cursor: pointer;">✕</button>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-light);">
+                  1-0-1 • After food • 3 days
+                </div>
+              </div>
+              
+              <div class="card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <div style="font-weight: 600; font-size: 0.9rem;">Cetirizine 10mg</div>
+                  <button style="background: none; border: none; color: var(--error); cursor: pointer;">✕</button>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-light);">
+                  0-0-1 • Before sleep • 5 days
+                </div>
+              </div>
+              
+              <button class="btn btn-outline" style="width: 100%; margin-bottom: 1rem;">+ Add Medication</button>
+              
+              <div class="card">
+                <div class="card-title" style="margin-bottom: 0.75rem;">Instructions & Advice</div>
+                <textarea style="width: 100%; min-height: 100px; padding: 0.75rem; border: 2px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.85rem;" placeholder="Diet, precautions, follow-up...">• Take adequate rest
+• Drink warm water frequently
+• Avoid cold foods
+• Follow up if fever persists >3 days</textarea>
+              </div>
+              
+              <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+                <button class="btn btn-outline" style="flex: 1;">Save Draft</button>
+                <button class="btn btn-primary" style="flex: 1;">Send to Patient</button>
+              </div>
+              
+              <div style="background: #FEF3C7; padding: 0.75rem; border-radius: 8px; margin-top: 1rem; font-size: 0.85rem; color: #92400E;">
+                💡 Prescription will sync when online and send SMS notification
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Doctor Screen 4: Analytics -->
+        <div class="wireframe">
+          <div class="screen-title">📈 Analytics & Insights</div>
+          <div class="screen-content">
+            <div style="padding: 1rem;">
+              <h3 style="margin-bottom: 1.5rem;">This Month Overview</h3>
+              
+              <div class="stat-box">
+                <div class="stat-number">142</div>
+                <div class="stat-label">Total Consultations</div>
+                <div style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.9;">
+                  ↑ 23% from last month
+                </div>
+              </div>
+              
+              <div class="dashboard-stats">
+                <div class="dashboard-card">
+                  <div class="dashboard-number">87%</div>
+                  <div class="dashboard-label">Video Calls</div>
+                </div>
+                <div class="dashboard-card">
+                  <div class="dashboard-number">13%</div>
+                  <div class="dashboard-label">In-person</div>
+                </div>
+              </div>
+              
+              <div class="section-title">Common Diagnoses</div>
+              
+              <div class="card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span style="font-size: 0.9rem;">Viral Fever</span>
+                  <span style="font-weight: 600;">32</span>
+                </div>
+                <div style="height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 70%; height: 100%; background: var(--primary);"></div>
+                </div>
+              </div>
+              
+              <div class="card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span style="font-size: 0.9rem;">Hypertension</span>
+                  <span style="font-weight: 600;">28</span>
+                </div>
+                <div style="height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 60%; height: 100%; background: var(--primary);"></div>
+                </div>
+              </div>
+              
+              <div class="card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span style="font-size: 0.9rem;">Diabetes Follow-up</span>
+                  <span style="font-weight: 600;">24</span>
+                </div>
+                <div style="height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 50%; height: 100%; background: var(--primary);"></div>
+                </div>
+              </div>
+              
+              <div class="section-title">Patient Satisfaction</div>
+              
+              <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">4.8</div>
+                    <div style="color: var(--text-light); font-size: 0.85rem;">⭐⭐⭐⭐⭐</div>
+                  </div>
+                  <div style="text-align: right;">
+                    <div style="font-size: 1.25rem; font-weight: 600;">98%</div>
+                    <div style="font-size: 0.85rem; color: var(--text-light);">Would recommend</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function showTab(tab) {
+      // Hide all tabs
+      document.getElementById('patient-tab').style.display = 'none';
+      document.getElementById('doctor-tab').style.display = 'none';
+      
+      // Remove active class from all tabs
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      
+      // Show selected tab
+      if (tab === 'patient') {
+        document.getElementById('patient-tab').style.display = 'block';
+        document.querySelectorAll('.tab')[0].classList.add('active');
+      } else {
+        document.getElementById('doctor-tab').style.display = 'block';
+        document.querySelectorAll('.tab')[1].classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
